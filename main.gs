@@ -550,7 +550,7 @@ function applyLabel_(thread, labelName) {
  */
 function testFormCheck() {
   // Clear old budget tracker so it gets rebuilt from scratch
-  resetBudgetTracker('katiewood2015@gmail.com');
+  resetBudgetTracker(TEST_USER_EMAIL); // set TEST_USER_EMAIL in config.gs
   Logger.log('Cleared old budget tracker');
 
   // Reset form row counter so the form response gets reprocessed

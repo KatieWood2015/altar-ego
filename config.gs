@@ -34,3 +34,6 @@ const LABEL_ONBOARDING = 'Agent/Onboarding';
 // Create a search engine at: https://programmablesearchengine.google.com/
 const GOOGLE_SEARCH_API_KEY = ''; // Leave empty to skip web reviews
 const GOOGLE_SEARCH_CX = '';      // Your Custom Search Engine ID
+
+// Email used by testFormCheck() in main.gs
+const TEST_USER_EMAIL = 'you@example.com';
