@@ -1,0 +1,44 @@
+[
+  {
+    "fixture_id": "fixture_01_simple",
+    "drive_file_id": "REPLACE_AFTER_UPLOAD",
+    "notes": "Happy path. Clean bold category headers, each with a subtotal row.",
+    "expected_json": {
+      "Venue": 20000,
+      "Catering": 16500,
+      "Photography": 4300,
+      "Flowers": 3000
+    }
+  },
+  {
+    "fixture_id": "fixture_02_grand_total",
+    "drive_file_id": "REPLACE_AFTER_UPLOAD",
+    "notes": "Has an explicit grand total row that the parser should skip (running sum >= 80% of it by the time it appears).",
+    "expected_json": {
+      "Venue": 25000,
+      "Catering": 21200,
+      "Music": 7700,
+      "Stationery": 1300
+    }
+  },
+  {
+    "fixture_id": "fixture_03_trailing_no_subtotal",
+    "drive_file_id": "REPLACE_AFTER_UPLOAD",
+    "notes": "Final category has no subtotal and no line items. Expected \u20ac0 per the trailing-category rule.",
+    "expected_json": {
+      "Venue": 12000,
+      "Catering": 9500,
+      "Beauty": 950,
+      "Transportation": 0
+    }
+  },
+  {
+    "fixture_id": "fixture_04_merged_prefix",
+    "drive_file_id": "REPLACE_AFTER_UPLOAD",
+    "notes": "Three \"Welcome Event *\" categories that should roll up via rollUpSubCategories_ into one \"Welcome Event\" = 2650.",
+    "expected_json": {
+      "Welcome Event": 2650,
+      "Rehearsal Dinner": 3300
+    }
+  }
+]
